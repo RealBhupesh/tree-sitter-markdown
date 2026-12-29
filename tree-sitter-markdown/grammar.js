@@ -428,20 +428,17 @@ export default grammar({
                 repeat1(prec.right(seq(
                     optional($._whitespace),
                     $.pipe_table_delimiter_cell,
-                    optional($._whitespace),
                     '|',
                 ))),
                 optional($._whitespace),
-                optional(seq(
-                    $.pipe_table_delimiter_cell,
-                    optional($._whitespace)
-                )),
+                optional($.pipe_table_delimiter_cell),
             ),
 
             pipe_table_delimiter_cell: $ => seq(
                 optional(alias(':', $.pipe_table_align_left)),
                 repeat1('-'),
                 optional(alias(':', $.pipe_table_align_right)),
+                optional($._whitespace),
             ),
 
             pipe_table_row: $ => seq(
